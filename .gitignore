@@ -1,0 +1,13 @@
+.vscode/
+node_modules/
+*.pid
+*.zip
+.env
+.env.*
+START-OFFLINE.bat
+START-OFFLINE.vbs
+STOP-SERVER.bat
+STOP-SERVER.vbs
+offline-launcher.ps1
+offline-server.ps1
+stop-server.ps1

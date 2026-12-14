@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f8ff">
+  <meta name="description" content="O‘zbek matn va hujjatlarini lotin va kirill yozuvlari o‘rtasida xavfsiz konvertatsiya qiling.">
+  <meta name="legacy-doc-api" content="disabled">
+  <title>UZ CONVERTER — O‘zbekcha yozuv konvertori</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="libs/pdf.min.js"></script>
+  <script defer src="libs/mammoth.browser.min.js"></script>
+  <script defer src="libs/docx.umd.js"></script>
+  <script defer src="libs/jspdf.umd.min.js"></script>
+  <script defer src="libs/html2canvas.min.js"></script>
+  <script defer src="libs/tesseract.min.js"></script>
+  <script defer src="converter.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Yozuv bosh sahifa">
+      <span class="brand-mark" aria-hidden="true">UZ</span>
+      <span>UZ CONVERTER<span class="brand-period">.</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Asosiy navigatsiya">
+      <a href="#matn">Matn konvertori</a>
+      <a href="#hujjat">Hujjat konvertori</a>
+    </nav>
+    <button class="install-button" id="installApp" type="button" hidden>Ilovani o‘rnatish</button>
+    <div class="privacy-note"><span class="privacy-dot"></span> Fayllaringiz maxfiy saqlanadi</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-icon">✳</span> YANGI O‘ZBEK LOTIN ALIFBOSI</div>
+          <h1>Yozuvni o‘zgartiring.<br><span>Ma’noni saqlang.</span></h1>
+          <p>Eski lotin, yangi ÖĞŞÇ alifbosi va kirill yozuvlari o‘rtasida matn hamda hujjatlaringizni oson konvertatsiya qiling.</p>
+        <a class="hero-link" href="#hujjat">Hujjat yuklash <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="letter-card letter-latin">Ö</div>
+        <div class="letter-card letter-cyrillic">Ғ</div>
+        <div class="floating-chip chip-one">lotin</div>
+        <div class="floating-chip chip-two">кирилл</div>
+        <div class="spark spark-one">✦</div>
+        <div class="spark spark-two">✳</div>
+      </div>
+    </section>
+
+    <section class="converter-section text-section" id="matn">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">01 — MATN KONVERTORI</div>
+          <h2>Matnni konvertatsiya qilish</h2>
+        </div>
+        <span class="section-aside">Tez, sodda va bepul</span>
+      </div>
+      <div class="text-converter card">
+        <div class="text-panel">
+          <div class="panel-topline">
+            <label for="sourceText">KIRITILADIGAN MATN</label>
+            <span class="language-tag"><span class="tag-dot latin-dot"></span><span id="detectedScript">Avtomatik aniqlash</span></span>
+          </div>
+          <textarea id="sourceText" placeholder="Matningizni shu yerga yozing yoki joylang..." spellcheck="false"></textarea>
+          <div class="panel-footer">
+            <span id="sourceCount">0 ta belgi</span>
+            <button type="button" class="text-action" id="clearText">Tozalash <span aria-hidden="true">×</span></button>
+          </div>
+        </div>
+        <div class="convert-controls script-controls" aria-label="Matn yozuvini tanlang">
+          <label for="textSource">MANBA YOZUV
+            <select id="textSource">
+              <option value="auto" selected>Avtomatik aniqlash</option>
+              <option value="oldLatin">Eski lotin</option>
+              <option value="newLatin">Yangi lotin</option>
+              <option value="cyrillic">Kirill</option>
+            </select>
+          </label>
+          <span class="control-arrow" aria-hidden="true">↓</span>
+          <label for="textTarget">NATIJA YOZUV
+            <select id="textTarget">
+              <option value="newLatin" selected>Yangi lotin (ÖĞŞÇ)</option>
+              <option value="cyrillic">Kirill</option>
+              <option value="oldLatin">Eski lotin</option>
+            </select>
+          </label>
+          <span class="direction-hint">Manba avtomatik aniqlanadi</span>
+        </div>
+        <div class="text-panel result-panel">
+          <div class="panel-topline">
+            <label for="resultText">NATIJA</label>
+            <span class="language-tag"><span class="tag-dot result-dot"></span><span id="resultLanguage">Yangi lotin</span></span>
+          </div>
+          <textarea id="resultText" placeholder="Natija shu yerda ko‘rinadi..." readonly spellcheck="false"></textarea>
+          <div class="panel-footer">
+            <span id="resultCount">0 ta belgi</span>
+            <button type="button" class="text-action copy-action" id="copyText">Nusxalash <span aria-hidden="true">▢</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="text-tip"><span aria-hidden="true">✦</span> Yangi harflar: <b>Ö ö</b> · <b>Ğ ğ</b> · <b>Ş ş</b> · <b>Ç ç</b> — avtomatik taniladi.</div>
+    </section>
+
+    <section class="converter-section document-section" id="hujjat">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">02 — FAYL KONVERTORI</div>
+          <h2>Hujjat konvertori</h2>
+        </div>
+        <span class="section-aside">PDF · DOCX · DOC</span>
+      </div>
+      <div class="document-card card">
+        <div class="upload-area" id="dropZone" tabindex="0" role="button" aria-label="PDF yoki Word hujjatni tanlang yoki shu yerga tashlang">
+          <input id="fileInput" type="file" accept=".pdf,.docx,.doc,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" hidden>
+          <div class="upload-illustration" aria-hidden="true">
+            <span class="upload-cloud">↑</span>
+            <span class="upload-paper"><span></span><span></span><span></span></span>
+          </div>
+          <h3>PDF yoki Word faylni shu yerga tashlang</h3>
+          <p>Yoki qurilmangizdan fayl tanlang</p>
+          <button type="button" class="choose-button" id="chooseFile">Fayl tanlash <span aria-hidden="true">↗</span></button>
+          <div class="file-types"><span>PDF</span><span>DOCX</span><span>DOC</span><i>·</i> Maks. 20 MB</div>
+        </div>
+
+        <div class="file-details" id="fileDetails" hidden>
+          <div class="file-icon" id="fileIcon">PDF</div>
+          <div class="file-meta">
+            <strong id="fileName"></strong>
+            <span id="fileSize"></span>
+          </div>
+          <button type="button" class="remove-file" id="removeFile" aria-label="Faylni olib tashlash">×</button>
+        </div>
+
+        <div class="progress-wrap" id="progressWrap" hidden>
+          <div class="progress-label"><span id="progressLabel">Fayl o‘qilmoqda...</span><span id="progressValue">0%</span></div>
+          <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+        </div>
+
+        <div class="document-options">
+          <div class="option-heading">KONVERTATSIYA YO‘NALISHI</div>
+          <div class="script-controls document-script-controls">
+            <label for="fileSource">MANBA YOZUV
+              <select id="fileSource">
+                <option value="auto" selected>Avtomatik aniqlash</option>
+                <option value="oldLatin">Eski lotin</option>
+                <option value="newLatin">Yangi lotin (ÖĞŞÇ)</option>
+                <option value="cyrillic">Kirill</option>
+              </select>
+            </label>
+            <span class="control-arrow" aria-hidden="true">↓</span>
+            <label for="fileTarget">NATIJA YOZUV
+              <select id="fileTarget">
+                <option value="newLatin" selected>Yangi lotin (ÖĞŞÇ)</option>
+                <option value="cyrillic">Kirill</option>
+                <option value="oldLatin">Eski lotin</option>
+              </select>
+            </label>
+          </div>
+          <label class="ocr-toggle"><input id="ocrEnabled" type="checkbox" checked><span>Skanerlangan PDF uchun OCR — matn topilmasa avtomatik ishlaydi</span></label>
+          <div class="export-row">
+            <label for="outputFormat">SAQLASH FORMATI</label>
+            <select id="outputFormat">
+              <option value="same">Asl format</option>
+              <option value="docx">Word (.docx)</option>
+              <option value="pdf">PDF (.pdf)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="conversion-actions">
+          <button type="button" class="convert-button" id="convertFile" disabled>
+            <span>Konvertatsiyani boshlash</span><span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+          <a class="download-button" id="downloadFile" hidden download>
+            <span class="download-icon" aria-hidden="true">↓</span>
+            <span><b>Tayyor hujjatni yuklab olish</b><small id="downloadName"></small></span>
+          </a>
+        </div>
+        <p class="status-message" id="statusMessage" role="status" aria-live="polite"></p>
+      </div>
+      <div class="privacy-card">
+        <span class="privacy-lock" aria-hidden="true">♧</span>
+        <div><b>Hujjatlaringiz o‘zingizda qoladi</b><p>PDF va DOCX fayllar brauzeringizda qayta ishlanadi. Eski DOC fayllari shu sayt serverida vaqtincha o‘qiladi, hech qanday tashqi konvertatsiya xizmatiga yuborilmaydi.</p></div>
+      </div>
+    </section>
+
+    <section class="steps-section" aria-label="Ishlash tartibi">
+      <div class="steps-heading"><div class="section-kicker">QULAY VA TUSHUNARLI</div><h2>Uch qadamda tayyor</h2></div>
+      <div class="steps-grid">
+        <article class="step-item"><span class="step-number">01</span><div class="step-icon">↥</div><h3>Faylni yuklang</h3><p>PDF yoki Word faylingizni tanlang yoki sahifaga tashlang.</p></article>
+        <article class="step-item"><span class="step-number">02</span><div class="step-icon">⇄</div><h3>Yo‘nalishni tanlang</h3><p>Matnni lotindan kirillga yoki kirilldan lotinga o‘giring.</p></article>
+        <article class="step-item"><span class="step-number">03</span><div class="step-icon">↓</div><h3>Natijani saqlang</h3><p>Tayyor hujjatni Word yoki PDF ko‘rinishida yuklab oling.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">UZ</span><span>UZ CONVERTER<span class="brand-period">.</span></span></a><span>Yangi o‘zbek lotin alifbosi.</span><a href="#matn">Yuqoriga ↑</a></footer>
+  <div class="export-stage" id="exportStage" aria-hidden="true"></div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+UZ CONVERTER bundles the following third-party software:
+
+PDF.js 3.11.174 (Apache-2.0) - libs/pdf.min.js, libs/pdf.worker.min.js
+Mammoth.js 1.8.0 (BSD-2-Clause) - libs/mammoth.browser.min.js
+docx 8.5.0 (MIT) - libs/docx.umd.js
+jsPDF 2.5.2 (MIT) - libs/jspdf.umd.min.js
+html2canvas 1.4.1 (MIT) - libs/html2canvas.min.js
+Tesseract.js 5.1.1 (Apache-2.0) - libs/tesseract.min.js, libs/tesseract/worker.min.js
+Tesseract.js-core 5.1.1 (Apache-2.0) - libs/tesseract/*.wasm*
+Tesseract Uzbek language data (uzb, tessdata_fast 4.0.0) - libs/tessdata/uzb.traineddata.gz
+
+The corresponding library license texts are included in libs/licenses/.
+The Uzbek OCR model is distributed under Apache-2.0:
+https://github.com/tesseract-ocr/tessdata_fast

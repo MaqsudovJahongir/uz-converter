@@ -1,0 +1,15 @@
+{
+  "name": "yozuv-uzbek-converter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Uzbek Latin/Cyrillic text and document converter",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "word-extractor": "^1.0.4"
+  }
+}
