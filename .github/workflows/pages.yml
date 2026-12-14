@@ -25,15 +25,10 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Prepare site
-        run: |
-          mkdir site
-          cp index.html styles.css app.js converter.js site/
-          cp -R libs site/libs
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: netlify-ready
       - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4
